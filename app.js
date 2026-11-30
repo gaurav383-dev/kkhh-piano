@@ -54,7 +54,7 @@ whites.forEach((m, i) => { const k = document.createElement("div"); k.className 
   // black key between this white and the next one (after C, D, F, G, A)
   if (i < whites.length - 1 && [0, 2, 5, 7, 9].includes(m % 12)) {
     const b = document.createElement("div"); b.className = "bk" + (used.has(m + 1) ? " used" : "");
-    b.style.left = ((i + 1) * ww - ww * 0.3) + "%"; b.style.width = (ww * 0.6) + "%"; if ((m + 1) % 12 === 6) b.textContent = "F#";
+    b.style.left = ((i + 1) * ww - ww * 0.3) + "%"; b.style.width = (ww * 0.6) + "%"; const bl = (window.SONG.KEY_LABELS || {})[m + 1]; if (bl) b.textContent = bl; else if ((m + 1) % 12 === 6) b.textContent = "F#";
     kbd.appendChild(b); keyEl[m + 1] = b;
   } });
 function keyOn(m, cls) { Object.values(keyEl).forEach(k => k.classList.remove("now", "on", "ok", "oops")); if (m && keyEl[m]) keyEl[m].classList.add(cls); }
